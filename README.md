@@ -121,6 +121,10 @@ node --check fast-app.js
 
 CI runs these checks on pull requests and on pushes to `main`. `validate_frontend.py` specifically protects the dependency-free production entry point, mobile scrolling behavior, deep-link/embed hooks, and four-category professional taxonomy.
 
+## Search engines
+
+The owner keeps this site out of search engines. Every page carries a `noindex` tag and `scripts/validate_frontend.py` requires it.
+
 ## Local development
 
 No build step is required. Start a static HTTP server:
