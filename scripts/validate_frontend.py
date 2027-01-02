@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Smoke-test the dependency-free production entry point."""
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,11 @@ def main() -> None:
     assert '<button type="button" data-mode="work"' in INDEX
     assert './polish.js' in INDEX and './polish.css' in INDEX
     assert 'maplibre' not in INDEX.lower()
+
+    # The owner keeps this site out of search engines.
+    for page in ROOT.rglob("*.html"):
+        robots = re.findall(r'<meta\s+name="robots"[^>]*>', page.read_text(encoding="utf-8"))
+        assert len(robots) == 1 and "noindex" in robots[0], f"{page.name} must have exactly one noindex robots tag"
 
     # The professional taxonomy is intentionally limited to four categories.
     assert "'professional-travel'" not in APP
